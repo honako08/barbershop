@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber Ondo — демо</title>
+<meta name="claude:search" content="Demo website for a fictional barbershop with a haircut catalog, prices, contacts and online booking. Visitors browse haircut cards, open each one in a full-screen gallery showing front, side, back and top views, zoom in, and book a time with a master. Burgundy and charcoal barbershop look with illustrated heads, Korean and Russian language switch. A template salon site, like a small business landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Russo+One&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm neighbourhood barbershop, confident, simple to use on a phone
+   IDEA: the shop's mirror wall and price board — each cut is a card you can turn around
+   PICTURE: illustrated barber chair + pole scene; every haircut drawn from 4 angles
+   COLOUR and TYPE: burgundy field, charcoal, white, barber-pole blue accent; Black Han Sans / Russo One + Noto Sans KR
+   LAYOUT: header, hero scene, catalog grid, price board, booking column, contacts, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141213);--ink:light-dark(#1d1b1c,#f2eeec);--mut:light-dark(#6b6466,#b3aaac);--bur:#7a1e2c;--bur2:light-dark(#f6e9eb,#2a1a1d);--char:#1d1b1c;--blue:#2b6cb0;--line:light-dark(#e6e0e1,#352f31);--card:light-dark(#faf8f8,#1d1a1b);--shirt:light-dark(#3b3638,#5a5356)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:'Black Han Sans','Russo One',sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:60ch;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--bur);color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;text-decoration:none;color:inherit}
+.logo i{width:12px;height:30px;border-radius:6px;background:repeating-linear-gradient(135deg,var(--bur) 0 6px,#fff 6px 10px,var(--blue) 10px 16px,#fff 16px 20px);box-shadow:0 0 0 1px var(--line)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav a:hover{background:var(--bur2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:inherit;font:inherit;font-weight:700;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--char);color:#fff}
+@media(max-width:700px){nav{order:3;width:100%;margin:0;justify-content:space-between}nav a{padding:8px 6px;font-size:15px}.lang{margin-left:auto}}
+</style>
+<header><div class="wrap">
+  <a class="logo disp" href="#top"><i></i>Barber Ondo</a>
+  <nav>
+    <a href="#catalog" data-i="navCat"></a><a href="#prices" data-i="navPrice"></a><a href="#book" data-i="navBook"></a><a href="#contact" data-i="navCont"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ko" aria-pressed="true">한</button><button data-l="ru" aria-pressed="false">RU</button></div>
+</div></header>
+
+<style>
+.hero{background:var(--bur);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.hero p{color:#f3dfe2;font-size:18px;max-width:34ch;margin:16px 0 24px}
+.hero .txt{padding-bottom:clamp(36px,5vw,72px)}
+.hero .btn{background:#fff;color:var(--bur)}.hero .btn.ghost{background:transparent;color:#fff}
+.facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:#f3dfe2}.facts b{display:block;font-size:22px;color:#fff;font-family:'Black Han Sans','Russo One',sans-serif;font-weight:400}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div class="txt">
+    <h1 data-i="heroT"></h1>
+    <p data-i="heroP"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#book" data-i="heroB"></a><a class="btn ghost" href="#catalog" data-i="heroC"></a></div>
+    <div class="facts"><div><b>10:00–20:00</b><span data-i="hours"></span></div><div><b>3</b><span data-i="masters"></span></div><div><b>8</b><span data-i="styles"></span></div></div>
+  </div>
+  <svg class="scene" viewBox="0 0 600 440" aria-hidden="true">
+    <defs><linearGradient id="mir" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="seat" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2e2a2c"/><stop offset="1" stop-color="#151314"/></linearGradient>
+    <pattern id="pole" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="40" height="40" fill="#fff"/><rect width="12" height="40" fill="#c8323f"/><rect x="20" width="12" height="40" fill="#2b6cb0"/></pattern></defs>
+    <rect x="70" y="20" width="300" height="300" rx="150" fill="#5f1622"/>
+    <rect x="86" y="36" width="268" height="268" rx="134" fill="url(#mir)" stroke="#d9b8bd" stroke-opacity=".5" stroke-width="3"/>
+    <path d="M130 90 L180 60 M150 120 L230 70" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+    <rect x="470" y="40" width="44" height="250" rx="22" fill="url(#pole)"><animate attributeName="y" values="40;40" dur="1s"/></rect>
+    <rect x="462" y="26" width="60" height="22" rx="11" fill="#d9d2d4"/><rect x="462" y="282" width="60" height="22" rx="11" fill="#d9d2d4"/>
+    <rect x="488" y="304" width="8" height="136" fill="#5f1622"/>
+    <ellipse cx="240" cy="436" rx="170" ry="18" fill="#000" opacity=".25"/>
+    <rect x="228" y="350" width="24" height="70" fill="#8d8789"/><rect x="170" y="414" width="140" height="18" rx="9" fill="#a39d9f"/>
+    <path d="M150 360 L330 360 L320 300 L160 300Z" fill="url(#seat)"/>
+    <rect x="170" y="150" width="140" height="160" rx="26" fill="url(#seat)"/>
+    <rect x="184" y="164" width="112" height="132" rx="18" fill="#3a3537"/>
+    <rect x="205" y="118" width="70" height="40" rx="16" fill="#2e2a2c"/>
+    <rect x="134" y="270" width="52" height="20" rx="10" fill="#c9c3c5"/><rect x="294" y="270" width="52" height="20" rx="10" fill="#c9c3c5"/>
+    <g transform="translate(400 330) rotate(-20)"><circle cx="0" cy="0" r="14" fill="none" stroke="#fff" stroke-width="5"/><circle cx="34" cy="0" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M10 -8 L80 -40 M24 -8 L-46 -40" stroke="#e8e2e3" stroke-width="7" stroke-linecap="round"/></g>
+  </svg>
+</div></section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--char);color:#fff;border-color:var(--char)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{position:relative;border:0;padding:0;cursor:zoom-in;display:block;width:100%;aspect-ratio:1/1;background:var(--tint)}
+.card .ph svg{width:100%;height:100%;display:block}
+.card .ph span{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:22px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.price{font-weight:700;font-size:18px;white-space:nowrap}
+.card .btn{min-height:40px;padding:0 16px;font-size:15px}
+</style>
+<section class="band" id="catalog"><div class="wrap">
+  <h2 data-i="catT"></h2>
+  <p class="lead" data-i="catP"></p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-i="sampleNote" style="margin-top:16px"></p>
+</div></section>
+
+<style>
+.board{background:var(--char);color:#f2eeec;border-radius:22px;padding:clamp(20px,3vw,36px);margin-top:22px}
+.board h3{font-size:22px;color:#e8a7b1;margin:18px 0 6px}.board h3:first-child{margin-top:0}
+.pr{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dashed #4a4446}
+.pr .n{flex:none;max-width:60%}.pr .d{flex:1;border-bottom:2px dotted #5a5356;transform:translateY(-4px)}
+.pr .t{color:#b3aaac;font-size:14px;white-space:nowrap}.pr .p{font-weight:700;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px}
+</style>
+<section class="band" id="prices" style="background:var(--bur2)"><div class="wrap">
+  <h2 data-i="priceT"></h2>
+  <div class="board"><div class="cols" id="board"></div></div>
+</div></section>
+
+<style>
+.bk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+form{display:flex;flex-direction:column;gap:20px}
+fieldset{border:0;padding:0;margin:0}
+legend,label.lb{font-weight:700;margin-bottom:8px;display:block}
+select,input{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;cursor:pointer;text-align:center;line-height:1.2}
+.opt small{display:block;font-size:13px;color:var(--mut)}
+.opt[aria-pressed=true]{background:var(--bur);border-color:var(--bur);color:#fff}.opt[aria-pressed=true] small{color:#f3dfe2}
+.opt:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.sum{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sum h3{font-size:24px;margin-bottom:12px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 16px}.sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:500}
+.err{color:#c8323f;font-size:14px;min-height:1.2em}
+.ok{background:var(--bur);color:#fff;border-radius:18px;padding:22px}
+.ok h3{font-size:26px;margin-bottom:8px}
+@media(max-width:820px){.bk{grid-template-columns:1fr}.sum{position:static}}
+</style>
+<section class="band" id="book"><div class="wrap">
+  <h2 data-i="bookT"></h2>
+  <p class="lead" data-i="bookP"></p>
+  <div class="bk">
+    <form id="form" novalidate>
+      <div><label class="lb" for="svc" data-i="fSvc"></label><select id="svc"></select></div>
+      <fieldset><legend data-i="fMaster"></legend><div class="opts" id="masters"></div></fieldset>
+      <fieldset><legend data-i="fDate"></legend><div class="opts" id="dates"></div></fieldset>
+      <fieldset><legend data-i="fTime"></legend><div class="slots" id="slots"></div></fieldset>
+      <div><label class="lb" for="nm" data-i="fName"></label><input id="nm" autocomplete="name"></div>
+      <div><label class="lb" for="ph" data-i="fPhone"></label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+    </form>
+    <aside class="sum" id="sum" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;margin-top:22px;align-items:stretch}
+.info{display:flex;flex-direction:column;gap:18px}
+.info .it b{display:block;color:var(--mut);font-weight:500;font-size:14px}.info .it div{font-size:20px;font-weight:700}
+.hrs{display:grid;grid-template-columns:auto auto;gap:4px 24px;justify-content:start}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:300px;background:light-dark(#efeae6,#221f20)}
+.map svg{width:100%;height:100%;display:block}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+footer{background:var(--char);color:#b3aaac;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band" id="contact" style="background:var(--bur2)"><div class="wrap">
+  <h2 data-i="contT"></h2>
+  <div class="ct">
+    <div class="info">
+      <div class="it"><b data-i="cPhone"></b><div><a href="tel:020000000" style="color:inherit">02-000-0000</a></div></div>
+      <div class="it"><b data-i="cAddr"></b><div data-i="addr"></div><button class="btn ghost" id="copy" type="button" style="margin-top:10px;min-height:40px" data-i="copyBtn"></button></div>
+      <div class="it"><b data-i="cHours"></b><div class="hrs" id="hrs" style="font-size:16px;font-weight:500"></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://map.naver.com/" data-i="mapBtn"></a><a class="btn ghost" href="https://www.instagram.com/">Instagram</a></div>
+      <p class="note" data-i="contNote"></p>
+    </div>
+    <div class="map"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-label="map">
+      <rect width="600" height="380" style="fill:light-dark(#efeae6,#221f20)"/>
+      <g style="fill:light-dark(#e2dbd6,#2c2829)"><rect x="20" y="20" width="160" height="110" rx="8"/><rect x="220" y="20" width="150" height="110" rx="8"/><rect x="410" y="20" width="170" height="110" rx="8"/><rect x="20" y="180" width="160" height="180" rx="8"/><rect x="410" y="180" width="170" height="180" rx="8"/></g>
+      <rect x="220" y="180" width="150" height="180" rx="8" style="fill:light-dark(#cfe3c8,#26352a)"/>
+      <path d="M0 155 H600 M195 0 V380 M390 0 V380" style="stroke:light-dark(#fff,#3a3436)" stroke-width="26"/>
+      <text x="300" y="282" text-anchor="middle" font-size="16" style="fill:light-dark(#5b7a55,#8fb489)" data-i="park"></text>
+      <circle cx="300" cy="94" r="38" fill="#7a1e2c" opacity=".18"/>
+      <path d="M300 40 C278 40 264 56 264 74 C264 100 300 130 300 130 C300 130 336 100 336 74 C336 56 322 40 300 40Z" fill="#7a1e2c"/>
+      <circle cx="300" cy="74" r="12" fill="#fff"/>
+      <text x="300" y="166" text-anchor="middle" font-size="15" font-weight="700" style="fill:light-dark(#1d1b1c,#f2eeec)" data-i="street"></text>
+      <rect x="470" y="300" width="72" height="34" rx="17" fill="#2b6cb0"/><text x="506" y="322" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">M 6</text>
+    </svg></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><span class="disp" style="color:#fff;font-size:20px">Barber Ondo</span><span data-i="foot"></span></div></footer>
+
+<style>
+.lb-wrap{position:fixed;inset:0;z-index:50;background:#0e0c0d;color:#fff;display:none;flex-direction:column}
+.lb-wrap.open{display:flex}
+.lb-top{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.lb-top h3{font-size:22px;flex:1}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:rgba(255,255,255,.22)}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track.zoomed{overflow:hidden}
+.sl{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;overflow:hidden;padding:8px}
+.zw{width:min(88vw,62vh,560px);aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:var(--tint);transition:transform .25s ease;cursor:zoom-in}
+.zw.z{transform:scale(2.2);cursor:zoom-out}
+.zw svg{width:100%;height:100%;display:block}
+.lb-bot{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px 18px;flex-wrap:wrap}
+.vw{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:inherit;cursor:pointer}
+.vw[aria-current=true]{background:#fff;color:#1d1b1c}
+.lb-hint{width:100%;text-align:center;font-size:13px;color:#b3aaac}
+</style>
+<div class="lb-wrap" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT">
+  <div class="lb-top"><h3 id="lbT"></h3><button class="ib" id="zin" aria-label="zoom">＋</button><button class="ib" id="cls" aria-label="close">✕</button></div>
+  <div class="track" id="track"></div>
+  <div class="lb-bot"><button class="ib" id="prv" aria-label="prev">‹</button><div id="views" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"></div><button class="ib" id="nxt" aria-label="next">›</button><div class="lb-hint" data-i="lbHint"></div><button class="btn" id="lbBook" data-i="bookThis"></button></div>
+</div>
+
+<script>
+{
+const T={
+ko:{navCat:'스타일',navPrice:'가격',navBook:'예약',navCont:'오시는 길',heroT:'당신의 얼굴에 맞는 한 컷',heroP:'상담부터 마무리 스타일링까지. 원하는 스타일을 사진으로 고르고, 앞·옆·뒤·위에서 미리 확인하세요.',heroB:'온라인 예약',heroC:'스타일 보기',hours:'영업시간',masters:'디자이너',styles:'스타일',catT:'스타일 카탈로그',catP:'사진을 누르면 크게 보고, 넘기면서 네 방향에서 확인할 수 있어요.',sampleNote:'데모 사이트: 가게 이름, 가격, 주소는 예시이며 사진 자리에는 일러스트가 들어가 있습니다.',views4:'4방향',book:'예약',all:'전체',men:'남성',women:'여성',kids:'키즈',priceT:'가격표',min:'분',won:'원',from:'~',extra:'추가 서비스',bookT:'온라인 예약',bookP:'시술, 디자이너, 날짜와 시간을 선택하세요. 30초면 끝나요.',fSvc:'시술',fMaster:'디자이너',fDate:'날짜',fTime:'시간',fName:'이름',fPhone:'전화번호',any:'상관없음',anyS:'가장 빠른 분',closed:'휴무',today:'오늘',sumT:'예약 내용',sSvc:'시술',sMaster:'디자이너',sWhen:'일시',sPrice:'가격',pick:'선택해 주세요',confirm:'예약하기',eName:'이름을 입력해 주세요',ePhone:'전화번호를 확인해 주세요',eSlot:'날짜와 시간을 선택해 주세요',okT:'예약이 접수되었습니다',okP:'방문 전날 문자로 다시 안내해 드립니다.',okDemo:'데모라서 실제로 전송되지는 않아요.',again:'새 예약',contT:'오시는 길',cPhone:'전화',cAddr:'주소',cHours:'영업시간',addr:'서울 마포구 예시로 12, 2층',copyBtn:'주소 복사',copied:'복사됨',mapBtn:'네이버 지도',contNote:'주소와 전화번호는 예시입니다.',park:'공원',street:'예시로',foot:'데모 템플릿 · 가상의 가게',lbHint:'옆으로 넘기기 · 사진을 누르면 확대',bookThis:'이 스타일로 예약',v:['앞','옆','뒤','위'],wd:['일','월','화','수','목','금','토'],hrsRows:[['평일','10:00–20:00'],['주말','10:00–18:00'],['화요일','휴무']]},
+ru:{navCat:'Стрижки',navPrice:'Цены',navBook:'Запись',navCont:'Контакты',heroT:'Стрижка, которая подходит именно вам',heroP:'От консультации до укладки. Выберите стрижку по фото и посмотрите её спереди, сбоку, сзади и сверху.',heroB:'Записаться онлайн',heroC:'Смотреть стрижки',hours:'часы работы',masters:'мастера',styles:'стрижек',catT:'Каталог стрижек',catP:'Нажмите на фото — оно откроется крупно, листайте, чтобы увидеть стрижку с четырёх сторон.',sampleNote:'Демо-сайт: название, цены и адрес — пример, вместо фотографий стоят иллюстрации.',views4:'4 ракурса',book:'Записаться',all:'Все',men:'Мужские',women:'Женские',kids:'Детские',priceT:'Цены',min:'мин',won:'₩',from:'от',extra:'Дополнительно',bookT:'Онлайн-запись',bookP:'Выберите услугу, мастера, день и время. Займёт полминуты.',fSvc:'Услуга',fMaster:'Мастер',fDate:'День',fTime:'Время',fName:'Имя',fPhone:'Телефон',any:'Любой',anyS:'кто свободен',closed:'выходной',today:'сегодня',sumT:'Ваша запись',sSvc:'Услуга',sMaster:'Мастер',sWhen:'Когда',sPrice:'Цена',pick:'не выбрано',confirm:'Записаться',eName:'Введите имя',ePhone:'Проверьте номер телефона',eSlot:'Выберите день и время',okT:'Вы записаны',okP:'Накануне визита придёт SMS-напоминание.',okDemo:'Это демо: запись никуда не отправляется.',again:'Новая запись',contT:'Контакты',cPhone:'Телефон',cAddr:'Адрес',cHours:'Часы работы',addr:'Сеул, Мапхо-гу, Есиро 12, 2 этаж',copyBtn:'Скопировать адрес',copied:'Скопировано',mapBtn:'Naver Map',contNote:'Адрес и телефон — пример.',park:'парк',street:'Есиро',foot:'Демо-шаблон · вымышленный салон',lbHint:'Листайте в сторону · нажмите на фото, чтобы увеличить',bookThis:'Записаться на эту стрижку',v:['Спереди','Сбоку','Сзади','Сверху'],wd:['вс','пн','вт','ср','чт','пт','сб'],hrsRows:[['Будни','10:00–20:00'],['Выходные','10:00–18:00'],['Вторник','выходной']]}
+};
+let lang='ko';try{lang=localStorage.getItem('ondo-lang')||'ko'}catch(e){}
+const t=k=>T[lang][k];
+
+const CUTS=[
+{id:'two',cat:'men',ko:'투블럭',ru:'Two-block',p:25000,m:40,tint:'#e9dfd6',s:{c:'#1b1714',top:12,side:'short',fr:'down'},dko:'옆은 짧게, 윗머리는 자연스럽게 내린 기본 스타일',dru:'Короткие виски, верх лежит естественно'},
+{id:'dandy',cat:'men',ko:'댄디컷',ru:'Денди',p:22000,m:40,tint:'#dfe6ea',s:{c:'#3a2a20',top:8,side:'medium',fr:'down'},dko:'귀를 살짝 덮는 부드러운 실루엣',dru:'Мягкий силуэт, слегка прикрывает уши'},
+{id:'regent',cat:'men',ko:'리젠트',ru:'Риджент',p:28000,m:50,tint:'#ecdcd9',s:{c:'#1b1714',top:22,side:'short',fr:'up'},dko:'앞머리를 올려 볼륨을 살린 스타일',dru:'Чёлка поднята вверх, объём на макушке'},
+{id:'fade',cat:'men',ko:'스킨 페이드',ru:'Скин-фейд',p:30000,m:50,tint:'#e3e3dc',s:{c:'#221c18',top:10,side:'fade',fr:'side'},dko:'피부까지 자연스럽게 이어지는 그라데이션',dru:'Плавный переход от кожи к длине'},
+{id:'crop',cat:'men',ko:'크롭컷',ru:'Кроп',p:25000,m:40,tint:'#e6e0ea',s:{c:'#4a3526',top:4,side:'fade',fr:'down'},dko:'짧고 깔끔한 앞머리, 관리가 쉬운 컷',dru:'Короткая ровная чёлка, легко ухаживать'},
+{id:'bob',cat:'women',ko:'단발 보브',ru:'Боб',p:35000,m:60,tint:'#f0e2dc',s:{c:'#2a1d17',top:10,side:'bob',fr:'down',len:178},dko:'턱선에 맞춘 깔끔한 단발',dru:'Аккуратное каре по линии подбородка'},
+{id:'layer',cat:'women',ko:'레이어드 컷',ru:'Каскад',p:40000,m:70,tint:'#e4e9df',s:{c:'#5a3a26',top:14,side:'long',fr:'side',len:226},dko:'층을 내어 가볍고 풍성하게',dru:'Слои дают лёгкость и объём'},
+{id:'kids',cat:'kids',ko:'키즈 컷',ru:'Детская',p:15000,m:30,tint:'#f2ead8',s:{c:'#2e2119',top:6,side:'medium',fr:'down'},dko:'초등학생 이하 어린이',dru:'Для детей до 12 лет'}
+];
+const EXTRA=[{ko:'샴푸 + 스타일링',ru:'Мытьё + укладка',p:8000,m:15},{ko:'수염 정리',ru:'Оформление бороды',p:12000,m:20},{ko:'다운펌',ru:'Даун-перм (прижать виски)',p:20000,m:30},{ko:'염색',ru:'Окрашивание',p:45000,m:90}];
+const MASTERS=[{id:'a',ko:'민준',ru:'Минджун',rko:'원장',rru:'шеф-мастер'},{id:'b',ko:'서연',ru:'Соён',rko:'디자이너',rru:'стилист'},{id:'c',ko:'지호',ru:'Джихо',rko:'바버',rru:'барбер'}];
+const nm=o=>o[lang];const won=n=>lang==='ko'?n.toLocaleString('ko-KR')+'원':'₩'+n.toLocaleString('ru-RU');
+
+/* ---------- haircut drawings: 4 views ---------- */
+const SK='#ecc4a0',SK2='#d9a882';
+function head(s,v){
+ const c=s.c,tp=s.top,L=s.len||0,sd=s.side;let g='';
+ const sh='<path d="M26 240 C30 202 64 190 100 190 C136 190 170 202 174 240Z" fill="var(--shirt)"/>';
+ if(v===0){
+  if(L)g+=`<path d="M50 104 C44 ${L-40} 52 ${L} 70 ${L} L130 ${L} C148 ${L} 156 ${L-40} 150 104Z" fill="${c}"/>`;
+  g+=sh+`<rect x="84" y="158" width="32" height="40" rx="12" fill="${SK2}"/><ellipse cx="54" cy="128" rx="8" ry="12" fill="${SK2}"/><ellipse cx="146" cy="128" rx="8" ry="12" fill="${SK2}"/><ellipse cx="100" cy="125" rx="46" ry="58" fill="${SK}"/>`;
+  g+=`<circle cx="82" cy="128" r="3.4" fill="#2a2224"/><circle cx="118" cy="128" r="3.4" fill="#2a2224"/><path d="M74 117 Q82 113 90 117 M110 117 Q118 113 126 117" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 132 Q97 145 103 147" stroke="${SK2}" stroke-width="2.5" fill="none"/><path d="M90 160 Q100 166 110 160" stroke="#a8665a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const op=sd==='fade'?.32:.88;
+  if(sd==='fade'||sd==='short')g+=`<path d="M55 96 C52 112 53 124 57 134 L62 132 C60 118 60 106 63 96Z" fill="${c}" opacity="${op}"/><path d="M145 96 C148 112 147 124 143 134 L138 132 C140 118 140 106 137 96Z" fill="${c}" opacity="${op}"/>`;
+  if(sd==='medium')g+=`<path d="M50 92 C45 112 47 130 52 138 L64 130 C60 118 61 104 66 94Z" fill="${c}"/><path d="M150 92 C155 112 153 130 148 138 L136 130 C140 118 139 104 134 94Z" fill="${c}"/>`;
+  if(L)g+=`<path d="M52 96 C46 130 50 ${L-20} 62 ${L-6} L68 ${L-30} C62 150 60 120 64 100Z" fill="${c}"/><path d="M148 96 C154 130 150 ${L-20} 138 ${L-6} L132 ${L-30} C138 150 140 120 136 100Z" fill="${c}"/>`;
+  g+=`<path d="M52 120 C44 ${70-tp} 76 ${48-tp} 100 ${48-tp} C124 ${48-tp} 156 ${70-tp} 148 120 C142 100 126 90 100 90 C74 90 58 100 52 120Z" fill="${c}"/>`;
+  if(s.fr==='down')g+=`<path d="M58 106 C66 84 134 84 142 106 C128 99 116 113 100 107 C86 113 72 99 58 106Z" fill="${c}"/>`;
+  if(s.fr==='up')g+=`<path d="M64 ${74-tp*.6} C66 ${40-tp} 130 ${34-tp} 138 ${70-tp*.6} C122 ${58-tp*.8} 90 ${58-tp*.8} 64 ${74-tp*.6}Z" fill="${c}"/>`;
+  if(s.fr==='side')g+=`<path d="M54 112 C58 80 122 76 146 98 C120 92 96 98 66 118Z" fill="${c}"/>`;
+ }else if(v===1){
+  if(L)g+=`<path d="M48 106 C38 ${L-34} 54 ${L} 78 ${L} L98 ${L} C92 ${L-50} 92 150 94 118Z" fill="${c}"/>`;
+  g+=sh+`<rect x="78" y="158" width="34" height="42" rx="12" fill="${SK2}"/><ellipse cx="100" cy="122" rx="54" ry="60" fill="${SK}"/><path d="M150 110 C162 126 162 134 150 140" fill="${SK}" stroke="${SK2}" stroke-width="2"/><circle cx="138" cy="120" r="3.4" fill="#2a2224"/><path d="M128 110 Q137 106 146 110" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M134 158 Q142 160 146 156" stroke="#a8665a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const ear=`<ellipse cx="98" cy="128" rx="8" ry="12" fill="${SK2}"/>`;
+  const yT=sd==='medium'?142:L?124:108;
+  if(sd==='fade'||sd==='short')g+=`<path d="M46 ${yT} C42 140 52 162 70 170 C86 162 96 140 106 104 C82 104 62 ${yT} 46 ${yT}Z" fill="${c}" opacity="${sd==='fade'?.3:.85}"/>`;
+  const cap=`<path d="M48 ${yT+4} C36 ${70-tp} 70 ${50-tp} 108 ${50-tp} C140 ${50-tp} 158 ${74-tp*.5} 152 102 C138 94 120 96 106 100 C${sd==='medium'?'100 120 96 140 88 146':'86 104 64 '+yT+' 54 '+(yT+6)} Z" fill="${c}"/>`;
+  g+=(sd==='medium'||L)?ear+cap:cap+ear;
+  if(s.fr==='up')g+=`<ellipse cx="126" cy="${58-tp*.9}" rx="28" ry="${10+tp/2}" fill="${c}"/>`;
+  if(s.fr==='down'||s.fr==='side')g+=`<path d="M120 ${66-tp*.5} C142 70 156 86 154 106 C146 98 136 94 126 98Z" fill="${c}"/>`;
+ }else if(v===2){
+  if(L)g+=`<path d="M46 100 C40 ${L-30} 56 ${L} 100 ${L} C144 ${L} 160 ${L-30} 154 100Z" fill="${c}"/>`;
+  g+=sh+`<rect x="84" y="158" width="32" height="42" rx="12" fill="${SK2}"/><ellipse cx="52" cy="128" rx="8" ry="12" fill="${SK2}"/><ellipse cx="148" cy="128" rx="8" ry="12" fill="${SK2}"/><ellipse cx="100" cy="122" rx="50" ry="60" fill="${SK}"/>`;
+  const yb=L?L-12:sd==='fade'?126:sd==='short'?146:sd==='medium'?158:156;
+  g+=`<path d="M50 ${yb} C42 ${70-tp} 74 ${48-tp} 100 ${48-tp} C126 ${48-tp} 158 ${70-tp} 150 ${yb} C134 ${yb+14} 66 ${yb+14} 50 ${yb}Z" fill="${c}"/>`;
+  if(sd==='fade'||sd==='short')g+=`<path d="M54 ${yb+2} C58 172 142 172 146 ${yb+2} C130 ${yb+14} 70 ${yb+14} 54 ${yb+2}Z" fill="${c}" opacity="${sd==='fade'?.3:.85}"/>`;
+  g+=`<path d="M100 ${80-tp*.6} q10 6 4 16 q-8 6 -14 -2" stroke="#000" stroke-opacity=".28" stroke-width="2.4" fill="none"/>`;
+ }else{
+  g+=`<ellipse cx="100" cy="176" rx="88" ry="44" fill="var(--shirt)"/><ellipse cx="40" cy="116" rx="9" ry="14" fill="${SK2}"/><ellipse cx="160" cy="116" rx="9" ry="14" fill="${SK2}"/><ellipse cx="100" cy="184" rx="11" ry="9" fill="${SK}"/><circle cx="100" cy="116" r="60" fill="${SK}"/>`;
+  if(L)g+=`<path d="M40 110 C36 160 52 190 72 196 L128 196 C148 190 164 160 160 110 C150 70 50 70 40 110Z" fill="${c}"/>`;
+  if(sd==='fade')g+=`<circle cx="100" cy="116" r="60" fill="${c}" opacity=".3"/><circle cx="100" cy="112" r="${46+tp/4}" fill="${c}"/>`;
+  else g+=`<circle cx="100" cy="114" r="${58+tp/5}" fill="${c}"/>`;
+  g+=`<g stroke="#fff" stroke-opacity=".14" stroke-width="2" fill="none"><path d="M100 70 C80 100 76 130 82 166"/><path d="M100 70 C120 100 124 130 118 166"/><path d="M100 70 C100 110 100 140 100 170"/></g><circle cx="100" cy="70" r="5" fill="#000" opacity=".2"/>`;
+  if(s.fr==='side')g+=`<path d="M60 150 C80 120 130 130 150 150" stroke="#000" stroke-opacity=".2" stroke-width="3" fill="none"/>`;
+ }
+ return `<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid meet" role="img"><rect width="200" height="240" fill="none"/>${g}</svg>`;
+}
+
+/* ---------- i18n ---------- */
+const $=s=>document.querySelector(s);
+function applyText(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('#hrs').innerHTML=t('hrsRows').map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('');
+}
+
+/* ---------- catalog ---------- */
+let filt='all';
+function renderFilters(){$('#filters').innerHTML=['all','men','women','kids'].map(k=>`<button class="chip" data-f="${k}" aria-pressed="${filt===k}">${t(k)}</button>`).join('')}
+function renderGrid(){
+ $('#grid').innerHTML=CUTS.filter(c=>filt==='all'||c.cat===filt).map(c=>`<article class="card"><button class="ph" style="--tint:${c.tint}" data-open="${c.id}" aria-label="${nm(c)}">${head(c.s,0)}<span>${t('views4')}</span></button><div class="bd"><h3>${nm(c)}</h3><div class="note">${lang==='ko'?c.dko:c.dru}</div><div class="row"><span class="price">${won(c.p)}</span><button class="btn" data-book="${c.id}">${t('book')}</button></div></div></article>`).join('');
+}
+function renderBoard(){
+ const row=(n,m,p)=>`<div class="pr"><span class="n">${n}</span><span class="d"></span><span class="t">${m} ${t('min')}</span><span class="p">${won(p)}</span></div>`;
+ const grp=k=>CUTS.filter(c=>c.cat===k).map(c=>row(nm(c),c.m,c.p)).join('');
+ $('#board').innerHTML=`<div><h3>${t('men')}</h3>${grp('men')}</div><div><h3>${t('women')}</h3>${grp('women')}<h3>${t('kids')}</h3>${grp('kids')}<h3>${t('extra')}</h3>${EXTRA.map(e=>row(nm(e),e.m,e.p)).join('')}</div>`;
+}
+
+/* ---------- lightbox ---------- */
+let cur=null,vi=0;const track=$('#track');
+function openLB(id){
+ cur=CUTS.find(c=>c.id===id);vi=0;$('#lbT').textContent=nm(cur)+' · '+won(cur.p);
+ track.innerHTML=[0,1,2,3].map(v=>`<div class="sl"><div class="zw" style="--tint:${cur.tint}">${head(cur.s,v)}</div></div>`).join('');
+ $('#lb').classList.add('open');document.body.style.overflow='hidden';renderViews();track.scrollLeft=0;$('#cls').focus();
+}
+function closeLB(){unzoom();$('#lb').classList.remove('open');document.body.style.overflow=''}
+function renderViews(){$('#views').innerHTML=t('v').map((n,i)=>`<button class="vw" data-v="${i}" aria-current="${i===vi}">${n}</button>`).join('')}
+function go(i){vi=(i+4)%4;unzoom();track.children[vi].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});renderViews()}
+function unzoom(){track.querySelectorAll('.zw.z').forEach(z=>z.classList.remove('z'));track.classList.remove('zoomed')}
+function toggleZoom(z,e){
+ if(z.classList.contains('z')){unzoom();return}
+ const r=z.getBoundingClientRect();const x=e?((e.clientX-r.left)/r.width*100):50,y=e?((e.clientY-r.top)/r.height*100):50;
+ z.style.transformOrigin=`${x}% ${y}%`;z.classList.add('z');track.classList.add('zoomed');
+}
+track.addEventListener('click',e=>{const z=e.target.closest('.zw');if(z)toggleZoom(z,e)});
+track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==vi&&i>=0&&i<4){vi=i;renderViews()}},{passive:true});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(+b.dataset.v)});
+$('#prv').onclick=()=>go(vi-1);$('#nxt').onclick=()=>go(vi+1);$('#cls').onclick=closeLB;
+$('#zin').onclick=()=>{const z=track.children[vi]?.querySelector('.zw');if(z)toggleZoom(z)};
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLB()});
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')go(vi+1);if(e.key==='ArrowLeft')go(vi-1)});
+$('#lbBook').onclick=()=>{const id=cur.id;closeLB();pickSvc(id)};
+
+/* ---------- booking ---------- */
+const B={svc:CUTS[0].id,mst:'any',day:null,time:null,done:null};const taken=new Set();
+const days=[];{const d0=new Date();for(let i=0;i<10;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i);days.push(d)}}
+const key=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const closedDay=d=>d.getDay()===2;
+function busy(dk,m,tm){if(taken.has(dk+m+tm))return true;let h=0;for(const ch of dk+m+tm)h=(h*31+ch.charCodeAt(0))%997;return h%4===0}
+function times(d){const out=[];const end=(d.getDay()===0||d.getDay()===6)?18:20;for(let h=10;h<end;h++)for(const mm of ['00','30'])out.push(`${h}:${mm}`);return out}
+function slotFree(d,tm){const dk=key(d);const now=new Date();if(dk===key(now)){const [h,m]=tm.split(':').map(Number);if(h*60+m<=now.getHours()*60+now.getMinutes()+30)return false}
+ const ms=B.mst==='any'?MASTERS.map(m=>m.id):[B.mst];return ms.some(m=>!busy(dk,m,tm))}
+function dLabel(d,i){return i===0?t('today'):`${d.getMonth()+1}/${d.getDate()}`}
+function renderBook(){
+ $('#svc').innerHTML=CUTS.map(c=>`<option value="${c.id}" ${c.id===B.svc?'selected':''}>${nm(c)} — ${won(c.p)}</option>`).join('');
+ $('#masters').innerHTML=[{id:'any'}].concat(MASTERS).map(m=>`<button type="button" class="opt" data-m="${m.id}" aria-pressed="${B.mst===m.id}">${m.id==='any'?t('any'):nm(m)}<small>${m.id==='any'?t('anyS'):(lang==='ko'?m.rko:m.rru)}</small></button>`).join('');
+ $('#dates').innerHTML=days.map((d,i)=>`<button type="button" class="opt" data-d="${i}" aria-pressed="${B.day===i}" ${closedDay(d)?'disabled':''}>${t('wd')[d.getDay()]}<small>${closedDay(d)?t('closed'):dLabel(d,i)}</small></button>`).join('');
+ const d=B.day!=null?days[B.day]:null;
+ $('#slots').innerHTML=d?times(d).map(tm=>`<button type="button" class="opt" data-t="${tm}" aria-pressed="${B.time===tm}" ${slotFree(d,tm)?'':'disabled'}>${tm}</button>`).join(''):`<span class="note" style="grid-column:1/-1">${t('eSlot')}</span>`;
+ renderSum();
+}
+function renderSum(msg){
+ const s=$('#sum');
+ if(B.done){const b=B.done;s.innerHTML=`<div class="ok"><h3>${t('okT')}</h3><p style="margin:0 0 6px">${b.txt}</p><p style="margin:0 0 6px">${t('okP')}</p><p class="note" style="color:#f3dfe2">${t('okDemo')}</p><button class="btn" style="background:#fff;color:var(--bur);margin-top:8px" id="again">${t('again')}</button></div>`;return}
+ const c=CUTS.find(x=>x.id===B.svc);const d=B.day!=null?days[B.day]:null;
+ const m=B.mst==='any'?t('any'):nm(MASTERS.find(x=>x.id===B.mst));
+ s.innerHTML=`<h3>${t('sumT')}</h3><dl><dt>${t('sSvc')}</dt><dd>${nm(c)} · ${c.m} ${t('min')}</dd><dt>${t('sMaster')}</dt><dd>${m}</dd><dt>${t('sWhen')}</dt><dd>${d&&B.time?`${d.getMonth()+1}/${d.getDate()} (${t('wd')[d.getDay()]}) ${B.time}`:t('pick')}</dd><dt>${t('sPrice')}</dt><dd>${won(c.p)}</dd></dl><div class="err" id="err">${msg||''}</div><button class="btn" id="go" style="width:100%">${t('confirm')}</button>`;
+}
+function pickSvc(id){B.svc=id;B.done=null;renderBook();$('#book').scrollIntoView({behavior:'smooth'})}
+$('#svc').addEventListener('change',e=>{B.svc=e.target.value;renderSum()});
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#form').addEventListener('click',e=>{const b=e.target.closest('button.opt');if(!b||b.disabled)return;
+ if(b.dataset.m){B.mst=b.dataset.m;if(B.time&&!slotFree(days[B.day],B.time))B.time=null}
+ if(b.dataset.d){B.day=+b.dataset.d;B.time=null}
+ if(b.dataset.t)B.time=b.dataset.t;B.done=null;renderBook()});
+$('#sum').addEventListener('click',e=>{
+ if(e.target.id==='again'){B.done=null;B.time=null;$('#nm').value='';$('#ph').value='';renderBook();return}
+ if(e.target.id!=='go')return;
+ const name=$('#nm').value.trim(),ph=$('#ph').value.replace(/\D/g,'');
+ if(B.day==null||!B.time)return renderSum(t('eSlot'));
+ if(!name){renderSum(t('eName'));$('#nm').focus();return}
+ if(ph.length<9||ph.length>11){renderSum(t('ePhone'));$('#ph').focus();return}
+ const d=days[B.day],dk=key(d);let m=B.mst;if(m==='any')m=MASTERS.map(x=>x.id).find(x=>!busy(dk,x,B.time));
+ taken.add(dk+m+B.time);const c=CUTS.find(x=>x.id===B.svc);
+ B.done={txt:`${name} · ${nm(c)} · ${nm(MASTERS.find(x=>x.id===m))} · ${d.getMonth()+1}/${d.getDate()} ${B.time}`};renderBook();
+});
+
+/* ---------- misc ---------- */
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;renderFilters();renderGrid()});
+$('#grid').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)return openLB(o.dataset.open);const b=e.target.closest('[data-book]');if(b)pickSvc(b.dataset.book)});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t('addr'));$('#copy').textContent=t('copied');setTimeout(()=>$('#copy').textContent=t('copyBtn'),1500)}catch(e){}});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('ondo-lang',lang)}catch(er){}renderAll()});
+function renderAll(){applyText();renderFilters();renderGrid();renderBoard();renderBook();if($('#lb').classList.contains('open')&&cur){$('#lbT').textContent=nm(cur)+' · '+won(cur.p);renderViews()}}
+renderAll();
+}
+</script>
+</body>
+</html>
